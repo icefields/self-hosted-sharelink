@@ -22,6 +22,12 @@ app.config['UPLOAD_FOLDER'] = UPLOAD_FOLDER
 if not os.path.exists(UPLOAD_FOLDER):
     os.makedirs(UPLOAD_FOLDER)
 
+# create index if not exists
+indexPath = UPLOAD_FOLDER + "/index.html"
+if not os.path.exists(indexPath):
+    with open(indexPath, "w", encoding="utf-8"):
+        pass
+
 compound_exts = [".tar.gz", ".tar.bz2", ".tar.xz", ".tar.zst", ".tar.7z", ".tar.Z", ".tar.lz", ".tar.lzma", ".tar.lzo", ".user.js", ".min.js", ".d.ts", ".test.js", ".module.css"]
 
 # Error codes reported in the "errors" array of an upload response
